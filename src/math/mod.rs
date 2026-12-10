@@ -12,6 +12,7 @@ pub const K: f64 = 1f64 / (4f64 * PI * EPSILON); // Coulomb's Constant 1/4πε�
 
 // IMPORTING MODS
 pub mod algebra;
+pub mod em; // Maxwell3D: moving charges, loops, Poynting, stress tensor, Lorentz boosts
 pub mod helpers;
 pub mod physics;
 

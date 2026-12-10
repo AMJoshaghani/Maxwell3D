@@ -1,11 +1,15 @@
 [package]
-name = "Coulomb3D"
+name = "Maxwell3D"
 authors = ["Amir M. Joshaghani"]
 homepage = "https://amjoshaghani.ir"
-version = "0.1.0"
+version = "0.0.1"
 edition = "2021"
-default-run = "Coulomb3D"
+default-run = "Maxwell3D"
 
 [dependencies]
 macroquad = "0.4"
 rand = "0.9.0-beta.3"
+
+# the field grid / stress-tensor integrals are numerical: keep `cargo run` fast too
+[profile.dev]
+opt-level = 3

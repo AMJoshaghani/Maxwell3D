@@ -16,6 +16,7 @@ pub mod electrostatics {
         position: Vector3D,
     }
 
+    #[allow(dead_code)] // static-only version, superseded by math::em for moving charges
     pub fn electric_potential(charges: &Vec<Charge>, s: &(f32, f32, f32)) -> f64 {
         /*
         Electric Potential
@@ -31,6 +32,7 @@ pub mod electrostatics {
         K * phi
     }
 
+    #[allow(dead_code)] // static-only version, superseded by math::em for moving charges
     pub fn electric_field(charges: &Vec<Charge>, s: &(f32, f32, f32)) -> Vector3D {
         /*
         Electric Field
@@ -135,6 +137,7 @@ pub mod electrostatics {
 
     /// Return the normalised E-field direction at `pos`, scaled by `fwd` (+1 / −1).
     /// Returns None when the field magnitude is negligibly small.
+    #[allow(dead_code)] // static-only version, superseded by math::em for moving charges
     fn eval_dir(
         charges: &Vec<Charge>,
         pos: (f32, f32, f32),
@@ -154,6 +157,7 @@ pub mod electrostatics {
     }
 
     #[inline]
+    #[allow(dead_code)] // static-only version, superseded by math::em for moving charges
     fn step_pos(p: (f32, f32, f32), d: (f32, f32, f32), s: f32) -> (f32, f32, f32) {
         (p.0 + d.0 * s, p.1 + d.1 * s, p.2 + d.2 * s)
     }
@@ -162,6 +166,7 @@ pub mod electrostatics {
     ///
     /// `fwd = +1.0` follows the field (away from +charges),
     /// `fwd = −1.0` runs against it (away from −charges, tracing where lines come from).
+    #[allow(dead_code)] // static-only version, superseded by math::em for moving charges
     fn trace_rk4(
         charges: &Vec<Charge>,
         start: (f32, f32, f32),
@@ -229,6 +234,7 @@ pub mod electrostatics {
     /// lines backward (showing the paths that terminate there).
     ///
     /// Returns `(polylines, half_size_of_bounding_cube)`.
+    #[allow(dead_code)] // static-only version, superseded by math::em for moving charges
     pub fn generate_field_lines(
         charges: &Vec<Charge>,
     ) -> (Vec<Vec<(f32, f32, f32)>>, f32) {
